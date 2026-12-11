@@ -6,18 +6,6 @@ Files
 - portal.js     Your Supabase keys + shared helpers
 - setup.sql     Database, security rules, single-admin lock
 
-## Steps
-1. (Already done) Supabase project `class-portal` created and setup.sql applied.
-2. (Already done) Keys are filled in portal.js.
-3. Authentication > URL Configuration:
-   - Site URL: https://dr3amy.creepers.pro
-   - Redirect URLs: https://dr3amy.creepers.pro/** and https://drk.qzz.io/**
-4. (Already done) Never put the service_role key in these files.
-5. Upload all four web files to the same folder on both domains.
-6. Open /teacher.html, tap "First time? Create account", use dr3amy@d4rkz.qzz.io,
-   confirm the email, then sign in. That locks the admin slot: no one else can ever register.
-7. Optional: in portal.js set ALLOW_LOCALHOST to false.
-
 ## What is enforced where
 - Single admin + write access: enforced by the database (trigger + row level security). Real security.
 - Allowed domains: portal.js stops the pages from rendering on other hosts, and Supabase only
