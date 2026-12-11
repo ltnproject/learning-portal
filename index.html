@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#17133a; --surface:#231d5c; --line:#3a3280; --text:#f2efff; --muted:#b4aee0;
+  --live:#6ef0c2; --play:#ffc38f; --warn:#ff8a9b; --ink:#17133a;
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Figtree",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.55 var(--body);min-height:100vh;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--play);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 64px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:56px}
+.brand{font:800 18px var(--display);letter-spacing:.01em}
+.hello{font:800 clamp(44px,9vw,104px)/.96 var(--display);letter-spacing:-.025em;margin:0 0 16px}
+.sub{font-size:19px;color:var(--muted);margin:0 0 40px;max-width:46ch}
+.notice{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--play);border-radius:10px;padding:14px 18px;margin:0 0 28px;max-width:70ch;white-space:pre-wrap}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-height:260px;padding:28px;border-radius:22px;color:var(--ink);transition:transform .15s ease}
+.tile:hover{transform:translateY(-3px)}
+.tile:focus-visible{outline:3px solid var(--text);outline-offset:4px}
+.tile.live{background:var(--live)} .tile.play{background:var(--play)}
+.tile h2{font:800 clamp(34px,5vw,52px)/1 var(--display);margin:0 0 8px;letter-spacing:-.02em}
+.tile p{margin:0;font-weight:500;max-width:26ch}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--ink);opacity:.35}
+.on .dot{opacity:1;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.5);opacity:.5}}
+.panel{margin-top:8px}
+.back{all:unset;cursor:pointer;display:inline-block;font-weight:700;color:var(--muted);margin-bottom:24px;padding:6px 0}
+.back:hover{color:var(--text)}
+.panel h2{font:800 clamp(32px,6vw,56px)/1 var(--display);margin:0 0 12px;letter-spacing:-.02em}
+.muted{color:var(--muted)}
+.btn{display:inline-block;background:var(--live);color:var(--ink);font:800 22px var(--display);padding:18px 34px;border-radius:999px;text-decoration:none;margin-top:20px}
+.btn:hover{filter:brightness(1.08)}
+.btn[aria-disabled=true]{background:var(--line);color:var(--muted);pointer-events:none}
+.sched{font-size:19px;margin:6px 0 0}
+.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;align-items:start}
+.frame{position:relative;aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.frame iframe,.frame video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.alt{font-size:14px;color:var(--muted);margin:10px 0 0}
+.now h3{font:800 26px/1.15 var(--display);margin:18px 0 6px}
+.list{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.item{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.item:hover{border-color:var(--play)}
+.item[aria-current=true]{background:var(--play);color:var(--ink);border-color:var(--play)}
+.item b{display:block;font-weight:700}
+.item span{font-size:14px;opacity:.8}
+.empty{padding:28px;border:2px dashed var(--line);border-radius:18px;color:var(--muted)}
+.setup{background:var(--surface);border:1px solid var(--warn);border-radius:14px;padding:20px;max-width:60ch}
+[hidden]{display:none!important}
+@media (max-width:760px){.tiles{grid-template-columns:1fr}.tile{min-height:190px}.layout{grid-template-columns:1fr}.top{margin-bottom:32px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">Dr3amy’s class</div></div>
+  <div id="app" aria-live="polite"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="portal.js"></script>
+<script>
+(function(){
+  if(!Portal.guard()) return;
+  const app = document.getElementById('app');
+  const esc = Portal.esc;
+
+  function greeting(){
+    const h = new Date().getHours();
+    return h < 5 ? 'Up late?' : h < 12 ? 'Good morning.' : h < 18 ? 'Good afternoon.' : 'Good evening.';
+  }
+
+  if(!Portal.configured){
+    app.innerHTML = '<div class="setup"><b>Almost there.</b><p>Add your Supabase URL and anon key in <code>portal.js</code>, then reload.</p></div>';
+    return;
+  }
+
+  const sb = Portal.client();
+  let settings = null, videos = [], current = null, view = 'home', loaded = false, failed = false;
+
+  async function load(){
+    try{
+      const [s, v] = await Promise.all([
+        sb.from('site_settings').select('*').eq('id',1).maybeSingle(),
+        sb.from('videos').select('*').eq('published',true).order('position').order('created_at')
+      ]);
+      if(s.error) throw s.error; if(v.error) throw v.error;
+      settings = s.data; videos = v.data || [];
+      if(!current || !videos.find(x => x.id === current)) current = videos.length ? videos[0].id : null;
+      failed = false;
+    }catch(e){ console.error(e); failed = true; }
+    loaded = true;
+    render();
+  }
+
+  function isLive(){ return !!(settings && settings.live_active && Portal.safeUrl(settings.live_link)); }
+
+  function render(){
+    if(!loaded){ app.innerHTML = '<p class="muted">Loading…</p>'; return; }
+    if(failed){ app.innerHTML = '<div class="empty">We couldn’t load the class page. Check your connection and refresh.</div>'; return; }
+    if(view === 'live') return renderLive();
+    if(view === 'play') return renderPlay();
+    const note = settings && settings.announcement ? `<div class="notice">${esc(settings.announcement)}</div>` : '';
+    const live = isLive();
+    app.innerHTML = `
+      <h1 class="hello">${greeting()}</h1>
+      <p class="sub">How would you like to learn today?</p>
+      ${note}
+      <div class="tiles">
+        <button class="tile live ${live ? 'on' : ''}" data-go="live">
+          <span class="status"><i class="dot"></i>${live ? 'Class is live now' : 'Not live right now'}</span>
+          <span><h2>Live</h2><p>Join the class on Zoom with your teacher.</p></span>
+        </button>
+        <button class="tile play" data-go="play">
+          <span class="status">${videos.length} ${videos.length === 1 ? 'video' : 'videos'}</span>
+          <span><h2>Playback</h2><p>Watch lessons whenever you want.</p></span>
+        </button>
+      </div>`;
+  }
+
+  function renderLive(){
+    const live = isLive();
+    const title = esc((settings && settings.live_title) || 'Live class');
+    const sched = settings && settings.live_schedule ? `<p class="sched">${esc(settings.live_schedule)}</p>` : '';
+    const link = live ? esc(Portal.safeUrl(settings.live_link)) : '';
+    app.innerHTML = `
+      <button class="back" data-go="home">← Back</button>
+      <section class="panel">
+        <h2>${live ? title : 'No class is live right now'}</h2>
+        ${live ? '<p class="muted">Your teacher has started the class. Tap the button to join on Zoom.</p>' : '<p class="muted">When your teacher starts a class, the join button appears here. This page checks for updates on its own.</p>'}
+        ${sched}
+        ${live ? `<a class="btn" href="${link}" target="_blank" rel="noopener noreferrer">Join class</a>` : '<a class="btn" aria-disabled="true" href="#" tabindex="-1">Join class</a>'}
+      </section>`;
+  }
+
+  function renderPlay(){
+    if(!videos.length){
+      app.innerHTML = `<button class="back" data-go="home">← Back</button><h2 style="font:800 clamp(32px,6vw,56px)/1 var(--display);margin:0 0 20px">Playback</h2><div class="empty">No videos yet. Your teacher will add lessons here.</div>`;
+      return;
+    }
+    const v = videos.find(x => x.id === current) || videos[0];
+    app.innerHTML = `
+      <button class="back" data-go="home">← Back</button>
+      <div class="layout">
+        <div class="now">
+          ${Portal.playerHtml(v.url)}
+          <h3>${esc(v.title)}</h3>
+          ${v.description ? `<p class="muted" style="white-space:pre-wrap;margin:0">${esc(v.description)}</p>` : ''}
+        </div>
+        <ul class="list">
+          ${videos.map(x => `<li><button class="item" data-vid="${esc(x.id)}" aria-current="${x.id === v.id}"><b>${esc(x.title)}</b>${x.description ? `<span>${esc(x.description.slice(0,70))}</span>` : ''}</button></li>`).join('')}
+        </ul>
+      </div>`;
+  }
+
+  app.addEventListener('click', e => {
+    const go = e.target.closest('[data-go]');
+    const vid = e.target.closest('[data-vid]');
+    if(go){ view = go.dataset.go; render(); window.scrollTo(0,0); }
+    else if(vid){ current = vid.dataset.vid; render(); window.scrollTo(0,0); }
+  });
+
+  load();
+  setInterval(() => { if(view !== 'play') load(); }, 30000);
+  document.addEventListener('visibilitychange', () => { if(!document.hidden && view !== 'play') load(); });
+})();
+</script>
+</body>
+</html>
