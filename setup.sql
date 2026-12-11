@@ -93,3 +93,9 @@ grant select on public.admins to authenticated;
 grant select on public.site_settings, public.videos to anon, authenticated;
 grant update on public.site_settings to authenticated;
 grant insert, update, delete on public.videos to authenticated;
+
+-- Lock down helper functions (is_admin must stay callable by anon: the videos read policy calls it)
+revoke execute on function public.gate_signup() from public, anon, authenticated;
+revoke execute on function public.register_admin() from public, anon, authenticated;
+revoke execute on function public.is_admin() from public;
+grant execute on function public.is_admin() to anon, authenticated;
