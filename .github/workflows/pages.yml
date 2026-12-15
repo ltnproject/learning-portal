@@ -1,0 +1,59 @@
+# Deploys the class portal to GitHub Pages.
+# Shape: one job uploads the site as the "github-pages" artifact, a second job
+# deploys it. Keep them separate - deploy-pages only reads artifacts from the
+# same workflow run, and a same-job deploy can look up the artifact too early.
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Works whether the site files sit in www/, class-portal/www/, public/,
+      # dist/, or at the repo root.
+      - name: Find the folder to publish
+        id: site
+        run: |
+          for d in www class-portal/www public dist .; do
+            if [ -f "$d/index.html" ]; then
+              echo "dir=$d" >> "$GITHUB_OUTPUT"
+              echo "Publishing the site from: $d"
+              exit 0
+            fi
+          done
+          echo "::error::No index.html found in www/, class-portal/www/, public/, dist/ or the repo root."
+          exit 1
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ steps.site.outputs.dir }}
+          # Do not set `name:` here. deploy-pages looks for the artifact
+          # called "github-pages"; a custom name gives "Found 0 artifact(s)".
+
+  deploy:
+    needs: upload
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
