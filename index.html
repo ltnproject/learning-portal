@@ -94,6 +94,21 @@ input{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--l
   <p class="foot"><a href="teacher.html">Teacher sign in</a></p>
 </div>
 
+<script>
+/* Last-resort message so a script error never leaves a blank page. */
+(function(){
+  function show(msg){
+    var c = document.getElementById('root') || document.getElementById('app');
+    if(!c || c.innerHTML.trim()) return;
+    c.innerHTML = '<div style="max-width:520px;margin:10vh auto;padding:24px;border:1px solid #ff8a9b;border-radius:16px;background:#182238;color:#e0eaff;font:16px/1.5 system-ui,sans-serif">' +
+      '<b style="display:block;font-size:20px;margin-bottom:8px">This page could not start</b>' +
+      '<p style="margin:0 0 10px">Reload the page. If it stays like this, send this line to whoever set up the site:</p>' +
+      '<code style="display:block;color:#ff8a9b;word-break:break-word">' + String(msg || 'Unknown error') + '</code></div>';
+  }
+  window.addEventListener('error', function(e){ show(e && (e.message || (e.error && e.error.message))); });
+  window.addEventListener('unhandledrejection', function(e){ var r = e && e.reason; show(r && (r.message || r)); });
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="portal.js"></script>
 <script>
@@ -153,7 +168,7 @@ input{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--l
   async function loadMe(){
     const { data } = await sb.from('students').select('name').eq('user_id', session.user.id).maybeSingle();
     me = (data && data.name) || (session.user.user_metadata && session.user.user_metadata.name) ||
-         (session.user.email === Portal.CONFIG.ADMIN_EMAIL ? 'Teacher' : '');
+         (String(session.user.email || '').toLowerCase() === String(Portal.CONFIG.ADMIN_EMAIL || '').toLowerCase() ? 'Teacher' : '');
   }
 
   async function load(){

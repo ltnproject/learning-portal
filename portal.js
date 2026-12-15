@@ -4,12 +4,13 @@ const CONFIG = {
   SUPABASE_URL: "https://wzkpmaoydcrgbijxnrmd.supabase.co",
   SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind6a3BtYW95ZGNyZ2Jpanhucm1kIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MzQyMjMsImV4cCI6MjExMjUxMDIyM30.YxQcySlgY4vZiV99FOSjPntOOdikVzrV-7IzAfuLCZE",
 
-  // Mention the admin email (suspect error without it)
-  ADMIN_EMAIL: "dr3amy@d4rkz.qzz.io",
-
   // Website pages only render on these hosts (any path). The native apps are always allowed.
   ALLOWED_HOSTS: ["dr3amy.creepers.pro", "drk.qzz.io"],
   ALLOW_LOCALHOST: true, // set false once you go live
+
+  // The one account allowed to sign up and use teacher.html.
+  // Must match the email in supabase/setup.sql (gate_signup / register_admin).
+  ADMIN_EMAIL: "dr3amy@d4rkz.qzz.io",
 
   // Must match DOMAIN in supabase/functions/manage-students/index.ts
   STUDENT_EMAIL_DOMAIN: "students.classportal.test",

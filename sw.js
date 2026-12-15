@@ -1,5 +1,5 @@
 // Network-first cache for the app shell only. Supabase, Zoom and video requests are never touched.
-const V = 'class-portal-v2';
+const V = 'class-portal-v3';
 const SHELL = ['./', 'index.html', 'teacher.html', 'portal.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(
