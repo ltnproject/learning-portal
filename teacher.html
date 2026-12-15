@@ -130,7 +130,12 @@ dialog::backdrop{background:rgba(6,10,20,.75)}
     const t = $('toast'); t.textContent = text; t.className = 'toast' + (err ? ' err' : ''); t.hidden = false;
     clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 2800);
   }
-  const friendly = e => /database error/i.test(e.message || '') ? 'Sign-up is closed. Only the teacher account can register, and only once.' : (e.message || 'Something went wrong.');
+  const friendly = e => {
+    const m = (e && e.message) || '';
+    if(/already registered|already exists|user_already_exists/i.test(m)) return 'That account already exists. Use “Sign in” instead.';
+    if(/database error/i.test(m)) return 'Sign-up is closed. Only the teacher account can register, and only once.';
+    return m || 'Something went wrong.';
+  };
   const genPw = () => { const a = 'abcdefghjkmnpqrstuvwxyz23456789'; return Array.from(crypto.getRandomValues(new Uint8Array(8)), x => a[x % a.length]).join(''); };
   const pad = n => String(n).padStart(2, '0');
   const localInput = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
@@ -146,9 +151,10 @@ dialog::backdrop{background:rgba(6,10,20,.75)}
         <p class="muted" style="margin:0 0 6px">${signup ? 'One-time setup for the class admin.' : 'Manage students, Zoom classes and videos.'}</p>
         <form id="authForm">
           <label for="email">Email</label>
-          <input type="email" id="email" autocomplete="email" required ${signup ? `value="${esc(ADMIN)}"` : ''}>
+          <input type="email" id="email" autocomplete="${signup ? 'off' : 'email'}" required ${signup ? `value="${esc(ADMIN)}" readonly` : ''}>
           <label for="pw">Password</label>
           <input type="password" id="pw" autocomplete="${signup ? 'new-password' : 'current-password'}" minlength="8" required>
+          ${signup ? '<p class="hint" style="margin-top:8px">The teacher account is fixed to this email. Already have it? Use “I already have an account”.</p>' : ''}
           <div class="row"><button type="submit">${signup ? 'Create account' : 'Sign in'}</button></div>
         </form>
         ${msg ? `<div class="msg ${isErr ? 'err' : ''}">${esc(msg)}</div>` : ''}
@@ -167,10 +173,12 @@ dialog::backdrop{background:rgba(6,10,20,.75)}
     };
     $('authForm').onsubmit = async e => {
       e.preventDefault();
-      const email = $('email').value.trim(), password = $('pw').value;
+      const email = signup ? ADMIN : $('email').value.trim(), password = $('pw').value;
       const btn = e.submitter; btn.disabled = true;
+      if(signup && !ADMIN){
+        return showAuth('ADMIN_EMAIL is missing from portal.js, so no teacher account can be created.', true);
+      }
       if(signup){
-        if(email.toLowerCase() !== ADMIN){ return showAuth('Only the teacher email can create an account.', true); }
         const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: pageUrl } });
         if(error) return showAuth(friendly(error), true);
         if(!data.session) return showAuth('Account created. Check your inbox to confirm your email, then sign in.');
