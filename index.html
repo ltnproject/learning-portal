@@ -2,15 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Class</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dr3amy Class</title>
+<meta name="theme-color" content="#101827">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dr3amy Class">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#17133a; --surface:#231d5c; --line:#3a3280; --text:#f2efff; --muted:#b4aee0;
-  --live:#6ef0c2; --play:#ffc38f; --warn:#ff8a9b; --ink:#17133a;
+  --bg:#101827; --surface:#182238; --line:#2c3a5c; --text:#e0eaff; --muted:#9db0d6;
+  --live:#60a5fa; --play:#a78bfa; --warn:#ff8a9b; --ink:#101827;
   --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Figtree",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
@@ -18,10 +26,14 @@ html{color-scheme:dark}
 body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.55 var(--body);min-height:100vh;
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--play);outline-offset:3px;border-radius:8px}
-.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 64px}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:56px}
-.brand{font:800 18px var(--display);letter-spacing:.01em}
+:focus-visible{outline:3px solid var(--text);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 20px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:48px}
+.brand{display:flex;align-items:center;gap:10px;font:800 18px var(--display)}
+.brand img{width:34px;height:34px;border-radius:9px}
+.top .right{display:flex;gap:8px}
+.chip{all:unset;cursor:pointer;font:700 14px var(--body);padding:8px 16px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.chip:hover{color:var(--text);border-color:var(--muted)}
 .hello{font:800 clamp(44px,9vw,104px)/.96 var(--display);letter-spacing:-.025em;margin:0 0 16px}
 .sub{font-size:19px;color:var(--muted);margin:0 0 40px;max-width:46ch}
 .notice{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--play);border-radius:10px;padding:14px 18px;margin:0 0 28px;max-width:70ch;white-space:pre-wrap}
@@ -36,15 +48,18 @@ a{color:inherit}
 .dot{width:12px;height:12px;border-radius:50%;background:var(--ink);opacity:.35}
 .on .dot{opacity:1;animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.5);opacity:.5}}
-.panel{margin-top:8px}
 .back{all:unset;cursor:pointer;display:inline-block;font-weight:700;color:var(--muted);margin-bottom:24px;padding:6px 0}
 .back:hover{color:var(--text)}
 .panel h2{font:800 clamp(32px,6vw,56px)/1 var(--display);margin:0 0 12px;letter-spacing:-.02em}
 .muted{color:var(--muted)}
-.btn{display:inline-block;background:var(--live);color:var(--ink);font:800 22px var(--display);padding:18px 34px;border-radius:999px;text-decoration:none;margin-top:20px}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+.btn{all:unset;cursor:pointer;display:inline-block;background:var(--live);color:var(--ink);font:800 20px var(--display);padding:16px 30px;border-radius:999px;text-align:center}
 .btn:hover{filter:brightness(1.08)}
+.btn.alt{background:transparent;color:var(--text);border:2px solid var(--line)}
 .btn[aria-disabled=true]{background:var(--line);color:var(--muted);pointer-events:none}
 .sched{font-size:19px;margin:6px 0 0}
+#zoomStatus{margin-top:16px;min-height:1.5em}
+#zoomRoot{margin-top:20px;border-radius:16px;overflow:auto}
 .layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;align-items:start}
 .frame{position:relative;aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
 .frame iframe,.frame video{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -57,16 +72,26 @@ a{color:inherit}
 .item b{display:block;font-weight:700}
 .item span{font-size:14px;opacity:.8}
 .empty{padding:28px;border:2px dashed var(--line);border-radius:18px;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;max-width:440px;margin:6vh auto 0}
+.card h1{font:800 34px/1.05 var(--display);margin:0 0 6px}
+label{display:block;font-weight:700;margin:16px 0 6px}
+input{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font:inherit}
+.err{margin-top:14px;color:var(--warn);font-weight:500}
+.foot{margin-top:56px;font-size:14px;color:var(--muted);text-align:center}
 .setup{background:var(--surface);border:1px solid var(--warn);border-radius:14px;padding:20px;max-width:60ch}
 [hidden]{display:none!important}
-@media (max-width:760px){.tiles{grid-template-columns:1fr}.tile{min-height:190px}.layout{grid-template-columns:1fr}.top{margin-bottom:32px}}
+@media (max-width:760px){.tiles{grid-template-columns:1fr}.tile{min-height:190px}.layout{grid-template-columns:1fr}.top{margin-bottom:32px}.btn{width:100%}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><div class="brand">Dr3amy’s class</div></div>
+  <div class="top">
+    <div class="brand"><img src="icons/icon-192.png" alt="" width="34" height="34">Dr3amy Class</div>
+    <div class="right"><button class="chip" id="install" hidden>Install app</button><button class="chip" id="out" hidden>Sign out</button></div>
+  </div>
   <div id="app" aria-live="polite"></div>
+  <p class="foot"><a href="teacher.html">Teacher sign in</a></p>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -74,13 +99,9 @@ a{color:inherit}
 <script>
 (function(){
   if(!Portal.guard()) return;
-  const app = document.getElementById('app');
-  const esc = Portal.esc;
-
-  function greeting(){
-    const h = new Date().getHours();
-    return h < 5 ? 'Up late?' : h < 12 ? 'Good morning.' : h < 18 ? 'Good afternoon.' : 'Good evening.';
-  }
+  Portal.registerWorker();
+  const $ = id => document.getElementById(id);
+  const app = $('app'), esc = Portal.esc;
 
   if(!Portal.configured){
     app.innerHTML = '<div class="setup"><b>Almost there.</b><p>Add your Supabase URL and anon key in <code>portal.js</code>, then reload.</p></div>';
@@ -88,7 +109,52 @@ a{color:inherit}
   }
 
   const sb = Portal.client();
-  let settings = null, videos = [], current = null, view = 'home', loaded = false, failed = false;
+  let session = null, me = '', settings = null, videos = [], current = null, view = 'home';
+  let loaded = false, failed = false, join = null, joinErr = '', joining = false, inMeeting = false, timer = null;
+
+  /* ---------- install button (web only) ---------- */
+  let deferredInstall = null;
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; if(!Portal.isNative) $('install').hidden = false; });
+  $('install').onclick = async () => { if(!deferredInstall) return; deferredInstall.prompt(); await deferredInstall.userChoice; deferredInstall = null; $('install').hidden = true; };
+  $('out').onclick = () => sb.auth.signOut();
+
+  function greeting(){
+    const h = new Date().getHours();
+    return h < 5 ? 'Up late?' : h < 12 ? 'Good morning.' : h < 18 ? 'Good afternoon.' : 'Good evening.';
+  }
+
+  /* ---------- sign in ---------- */
+  function renderLogin(msg){
+    $('out').hidden = true; view = 'home';
+    app.innerHTML = `
+      <div class="card">
+        <h1>Welcome back</h1>
+        <p class="muted" style="margin:0">Sign in with the name and password your teacher gave you.</p>
+        <form id="loginForm">
+          <label for="nm">Your name</label>
+          <input id="nm" type="text" autocomplete="username" autocapitalize="words" required>
+          <label for="pw">Password</label>
+          <input id="pw" type="password" autocomplete="current-password" required>
+          <div class="actions"><button class="btn" type="submit" style="width:100%">Sign in</button></div>
+        </form>
+        ${msg ? `<div class="err" role="alert">${esc(msg)}</div>` : ''}
+      </div>`;
+    $('loginForm').onsubmit = async e => {
+      e.preventDefault();
+      const name = $('nm').value.trim();
+      if(!Portal.loginName(name) && !name.includes('@')) return renderLogin('Please type your name using letters or numbers.');
+      e.submitter.setAttribute('aria-disabled','true');
+      const { error } = await sb.auth.signInWithPassword({ email: Portal.loginEmail(name), password: $('pw').value });
+      if(error) renderLogin('That name and password don’t match. Check with your teacher.');
+    };
+  }
+
+  /* ---------- data ---------- */
+  async function loadMe(){
+    const { data } = await sb.from('students').select('name').eq('user_id', session.user.id).maybeSingle();
+    me = (data && data.name) || (session.user.user_metadata && session.user.user_metadata.name) ||
+         (session.user.email === Portal.CONFIG.ADMIN_EMAIL ? 'Teacher' : '');
+  }
 
   async function load(){
     try{
@@ -99,24 +165,44 @@ a{color:inherit}
       if(s.error) throw s.error; if(v.error) throw v.error;
       settings = s.data; videos = v.data || [];
       if(!current || !videos.find(x => x.id === current)) current = videos.length ? videos[0].id : null;
+      if(!isLive()){ join = null; joinErr = ''; }
       failed = false;
     }catch(e){ console.error(e); failed = true; }
     loaded = true;
-    render();
+    if(!inMeeting) render();
   }
 
-  function isLive(){ return !!(settings && settings.live_active && Portal.safeUrl(settings.live_link)); }
+  async function sync(){
+    const { data: { session: s } } = await sb.auth.getSession();
+    session = s;
+    clearInterval(timer);
+    if(!s){ loaded = false; return renderLogin(); }
+    $('out').hidden = false;
+    app.innerHTML = '<p class="muted">Loading…</p>';
+    await loadMe(); await load();
+    timer = setInterval(() => { if(!inMeeting && view !== 'play') load(); }, 30000);
+  }
 
+  sb.auth.onAuthStateChange(ev => {
+    if(ev === 'TOKEN_REFRESHED' || ev === 'USER_UPDATED') return;
+    setTimeout(sync, 0);   // never call Supabase inside this callback directly
+  });
+
+  const isLive = () => !!(settings && settings.live_active && (settings.live_meeting_id || Portal.safeUrl(settings.live_link)));
+
+  /* ---------- views ---------- */
   function render(){
+    if(!session) return;
     if(!loaded){ app.innerHTML = '<p class="muted">Loading…</p>'; return; }
     if(failed){ app.innerHTML = '<div class="empty">We couldn’t load the class page. Check your connection and refresh.</div>'; return; }
     if(view === 'live') return renderLive();
     if(view === 'play') return renderPlay();
+    const first = me.split(' ')[0];
     const note = settings && settings.announcement ? `<div class="notice">${esc(settings.announcement)}</div>` : '';
     const live = isLive();
     app.innerHTML = `
       <h1 class="hello">${greeting()}</h1>
-      <p class="sub">How would you like to learn today?</p>
+      <p class="sub">${first ? 'Hi ' + esc(first) + '. ' : ''}How would you like to learn today?</p>
       ${note}
       <div class="tiles">
         <button class="tile live ${live ? 'on' : ''}" data-go="live">
@@ -130,19 +216,41 @@ a{color:inherit}
       </div>`;
   }
 
+  async function fetchJoin(){
+    joining = true; joinErr = '';
+    try{ join = await Portal.fn(sb, 'zoom', { action: 'join' }); }
+    catch(e){ join = null; joinErr = e.message; }
+    joining = false;
+    if(view === 'live' && !inMeeting) render();
+  }
+
   function renderLive(){
     const live = isLive();
+    if(live && !join && !joining && !joinErr) fetchJoin();
     const title = esc((settings && settings.live_title) || 'Live class');
     const sched = settings && settings.live_schedule ? `<p class="sched">${esc(settings.live_schedule)}</p>` : '';
-    const link = live ? esc(Portal.safeUrl(settings.live_link)) : '';
-    app.innerHTML = `
-      <button class="back" data-go="home">← Back</button>
-      <section class="panel">
-        <h2>${live ? title : 'No class is live right now'}</h2>
-        ${live ? '<p class="muted">Your teacher has started the class. Tap the button to join on Zoom.</p>' : '<p class="muted">When your teacher starts a class, the join button appears here. This page checks for updates on its own.</p>'}
-        ${sched}
-        ${live ? `<a class="btn" href="${link}" target="_blank" rel="noopener noreferrer">Join class</a>` : '<a class="btn" aria-disabled="true" href="#" tabindex="-1">Join class</a>'}
-      </section>`;
+    let body;
+    if(!live){
+      body = `<h2>No class is live right now</h2>
+        <p class="muted">When your teacher starts a class, the join button appears here. This page checks for updates on its own.</p>${sched}
+        <div class="actions"><a class="btn" aria-disabled="true" href="#" tabindex="-1">Join class</a></div>`;
+    }else if(joinErr){
+      body = `<h2>${title}</h2><p class="err">${esc(joinErr)}</p><div class="actions"><button class="btn" data-act="retry">Try again</button></div>`;
+    }else if(!join){
+      body = `<h2>${title}</h2><p class="muted">Getting your seat ready…</p>`;
+    }else{
+      const canEmbed = join.mode === 'sdk' && !Portal.isMobile;
+      body = `<h2>${title}</h2>
+        <p class="muted">You’ll join as <b style="color:var(--text)">${esc(join.userName)}</b>.</p>${sched}
+        <div class="actions">
+          ${canEmbed ? '<button class="btn" id="joinHere">Join here</button>' : ''}
+          <a class="btn ${canEmbed ? 'alt' : ''}" href="${esc(join.joinUrl)}" target="_blank" rel="noopener noreferrer">Open in the Zoom app</a>
+        </div>
+        <div id="zoomStatus" class="muted" role="status"></div>
+        <div id="zoomRoot" hidden></div>`;
+    }
+    app.innerHTML = `<button class="back" data-go="home">← Back</button><section class="panel">${body}</section>`;
+    if($('joinHere')) $('joinHere').onclick = joinHere;
   }
 
   function renderPlay(){
@@ -165,16 +273,63 @@ a{color:inherit}
       </div>`;
   }
 
+  /* ---------- Zoom inside the app (desktop browsers + Windows app) ---------- */
+  function loadScript(src, optional){
+    return new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = src; s.onload = resolve;
+      s.onerror = () => optional ? resolve() : reject(new Error('Could not load ' + src));
+      document.head.appendChild(s);
+    });
+  }
+  async function loadZoom(){
+    if(window.ZoomMtgEmbedded) return;
+    const v = Portal.CONFIG.ZOOM_SDK_VERSION;
+    for(const f of ['react','react-dom','redux','redux-thunk','lodash'])
+      await loadScript(`https://source.zoom.us/${v}/lib/vendor/${f}.min.js`, true);   // not needed by every SDK version
+    await loadScript(`https://source.zoom.us/zoom-meeting-embedded-${v}.min.js`);
+    if(!window.ZoomMtgEmbedded) throw new Error('The Zoom player did not load.');
+  }
+
+  async function joinHere(){
+    const status = $('zoomStatus'), root = $('zoomRoot');
+    $('joinHere').setAttribute('aria-disabled', 'true');
+    try{
+      status.textContent = 'Connecting to Zoom…';
+      const info = await Portal.fn(sb, 'zoom', { action: 'join' });   // fresh signature each time
+      if(info.mode !== 'sdk') throw new Error('In-app joining isn’t set up. Use “Open in the Zoom app”.');
+      await loadZoom();
+      const client = ZoomMtgEmbedded.createClient();
+      inMeeting = true; root.hidden = false;
+      client.on('connection-change', p => {
+        if(p && p.state === 'Closed'){ inMeeting = false; try{ ZoomMtgEmbedded.destroyClient(); }catch(e){} render(); }
+      });
+      await client.init({
+        zoomAppRoot: root, language: 'en-US', patchJsMedia: true, leaveOnPageUnload: true,
+        customize: { video: { isResizable: true, viewSizes: { default: { width: Math.min(root.clientWidth || 960, 1100), height: 560 } } } }
+      });
+      await client.join({
+        signature: info.signature, sdkKey: info.sdkKey, meetingNumber: String(info.meetingNumber),
+        password: info.password, userName: info.userName
+      });
+      status.textContent = '';
+    }catch(e){
+      inMeeting = false;
+      const msg = (e && (e.reason || e.message)) || 'Zoom could not start.';
+      status.innerHTML = '<span class="err">' + esc(msg) + ' You can still use “Open in the Zoom app”.</span>';
+      const b = $('joinHere'); if(b) b.removeAttribute('aria-disabled');
+    }
+  }
+
+  /* ---------- clicks ---------- */
   app.addEventListener('click', e => {
     const go = e.target.closest('[data-go]');
     const vid = e.target.closest('[data-vid]');
-    if(go){ view = go.dataset.go; render(); window.scrollTo(0,0); }
+    const act = e.target.closest('[data-act]');
+    if(go){ if(inMeeting && !confirm('Leave the class?')) return; inMeeting = false; view = go.dataset.go; if(view !== 'live'){ join = null; joinErr = ''; } render(); window.scrollTo(0,0); }
     else if(vid){ current = vid.dataset.vid; render(); window.scrollTo(0,0); }
+    else if(act && act.dataset.act === 'retry'){ joinErr = ''; join = null; render(); }
   });
-
-  load();
-  setInterval(() => { if(view !== 'play') load(); }, 30000);
-  document.addEventListener('visibilitychange', () => { if(!document.hidden && view !== 'play') load(); });
 })();
 </script>
 </body>

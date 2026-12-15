@@ -2,30 +2,34 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Teacher panel</title>
+<meta name="theme-color" content="#101827">
+<title>Teacher panel · Dr3amy Class</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#17133a; --surface:#231d5c; --line:#3a3280; --text:#f2efff; --muted:#b4aee0;
-  --live:#6ef0c2; --play:#ffc38f; --warn:#ff8a9b; --ink:#17133a;
+  --bg:#101827; --surface:#182238; --line:#2c3a5c; --text:#e0eaff; --muted:#9db0d6;
+  --live:#60a5fa; --play:#a78bfa; --warn:#ff8a9b; --ok:#6ee7b7; --ink:#101827;
   --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Figtree",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html{color-scheme:dark}
 body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.5 var(--body);min-height:100vh;
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-:focus-visible{outline:3px solid var(--play);outline-offset:2px;border-radius:8px}
-.wrap{max-width:860px;margin:0 auto;padding:24px 18px 72px}
+:focus-visible{outline:3px solid var(--text);outline-offset:2px;border-radius:8px}
+.wrap{max-width:880px;margin:0 auto;padding:24px 18px 72px}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}
 h1{font:800 clamp(30px,6vw,46px)/1 var(--display);margin:0;letter-spacing:-.02em}
 h2{font:800 24px/1.1 var(--display);margin:0 0 14px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px}
 label{display:block;font-weight:700;margin:14px 0 6px}
-input[type=text],input[type=email],input[type=password],input[type=url],textarea{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:inherit}
+input[type=text],input[type=email],input[type=password],input[type=url],input[type=datetime-local],select,textarea{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:inherit}
 textarea{min-height:92px;resize:vertical}
 .hint{font-size:14px;color:var(--muted);margin:6px 0 0}
 .check{display:flex;gap:10px;align-items:center;font-weight:500;margin:16px 0 0}
@@ -33,16 +37,17 @@ textarea{min-height:92px;resize:vertical}
 button,.link{font:700 15px var(--body);cursor:pointer;border:0;border-radius:999px;padding:11px 20px;background:var(--live);color:var(--ink);text-decoration:none;display:inline-block}
 button.ghost,.link.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
 button.danger{background:transparent;color:var(--warn);border:1px solid var(--warn)}
-button.sm{padding:7px 13px;font-size:14px}
+button.sm,.link.sm{padding:7px 13px;font-size:14px}
 button:disabled{opacity:.5;cursor:not-allowed}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
 .tabs button{background:transparent;color:var(--muted);border:1px solid var(--line)}
 .tabs button[aria-selected=true]{background:var(--play);color:var(--ink);border-color:var(--play)}
-.vid{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
-.vid:first-child{border-top:0}
-.vid b{display:block}
-.vid small{color:var(--muted);word-break:break-all}
+.item{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item b{display:block}
+.item small{color:var(--muted);word-break:break-all}
 .badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--live);color:var(--ink);margin-left:8px;vertical-align:middle}
 .badge.off{background:var(--line);color:var(--muted)}
 .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
@@ -52,13 +57,16 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .muted{color:var(--muted)}
 .msg{padding:12px 14px;border-radius:10px;margin-top:14px;border:1px solid var(--line);background:var(--bg)}
 .msg.err{border-color:var(--warn);color:var(--warn)}
+.msg.ok{border-color:var(--ok);color:var(--ok)}
+.msg.warn{border-color:var(--play)}
 .auth{max-width:440px;margin:8vh auto 0}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--live);color:var(--ink);font-weight:700;padding:12px 20px;border-radius:999px;z-index:10}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ok);color:var(--ink);font-weight:700;padding:12px 20px;border-radius:999px;z-index:10}
 .toast.err{background:var(--warn)}
 dialog{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:22px;width:min(560px,92vw)}
-dialog::backdrop{background:rgba(10,8,30,.7)}
+dialog::backdrop{background:rgba(6,10,20,.75)}
+.pwrow{display:flex;gap:8px}.pwrow input{flex:1}
 [hidden]{display:none!important}
-@media (max-width:620px){.vid{grid-template-columns:1fr}.acts{justify-content:flex-start}}
+@media (max-width:620px){.item{grid-template-columns:1fr}.acts{justify-content:flex-start}.grid2{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -74,11 +82,20 @@ dialog::backdrop{background:rgba(10,8,30,.7)}
   <div class="row"><button id="eSave">Save changes</button><button class="ghost" id="eCancel">Cancel</button></div>
 </dialog>
 
+<dialog id="pwDlg">
+  <h2>Reset password</h2>
+  <p class="muted" id="pwWho" style="margin:0"></p>
+  <label for="pwNew">New password</label>
+  <div class="pwrow"><input type="text" id="pwNew" autocomplete="off"><button class="ghost" id="pwGen" type="button">Generate</button></div>
+  <div class="row"><button id="pwSave">Save password</button><button class="ghost" id="pwCancel">Cancel</button></div>
+</dialog>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="portal.js"></script>
 <script>
 (function(){
   if(!Portal.guard()) return;
+  Portal.registerWorker();
   const root = document.getElementById('root');
   const esc = Portal.esc;
   const $ = id => document.getElementById(id);
@@ -91,13 +108,19 @@ dialog::backdrop{background:rgba(10,8,30,.7)}
   const sb = Portal.client();
   const ADMIN = Portal.CONFIG.ADMIN_EMAIL.toLowerCase();
   const pageUrl = location.href.split('#')[0].split('?')[0];
-  let recovering = false, mode = 'signin', tab = 'live', videos = [], settings = {}, editingId = null;
+  let recovering = false, mode = 'signin', tab = 'live', editingId = null, resetId = null;
+  let videos = [], settings = {}, students = [], meetings = [], zoomState = null;
 
   function toast(text, err){
     const t = $('toast'); t.textContent = text; t.className = 'toast' + (err ? ' err' : ''); t.hidden = false;
-    clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 2600);
+    clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 2800);
   }
   const friendly = e => /database error/i.test(e.message || '') ? 'Sign-up is closed. Only the teacher account can register, and only once.' : (e.message || 'Something went wrong.');
+  const genPw = () => { const a = 'abcdefghjkmnpqrstuvwxyz23456789'; return Array.from(crypto.getRandomValues(new Uint8Array(8)), x => a[x % a.length]).join(''); };
+  const pad = n => String(n).padStart(2, '0');
+  const localInput = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  const fmtDate = s => s ? new Date(s).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : '';
+  const fmtId = id => String(id).replace(/(\d{3})(\d{3,4})(\d{3,4})$/, '$1 $2 $3');
 
   /* ---------- auth ---------- */
   function showAuth(msg, isErr){
@@ -105,7 +128,7 @@ dialog::backdrop{background:rgba(10,8,30,.7)}
     root.innerHTML = `
       <div class="card auth">
         <h1 style="font-size:34px;margin-bottom:6px">${signup ? 'Create teacher account' : 'Teacher sign in'}</h1>
-        <p class="muted" style="margin:0 0 6px">${signup ? 'One-time setup for the class admin.' : 'Manage live class links and videos.'}</p>
+        <p class="muted" style="margin:0 0 6px">${signup ? 'One-time setup for the class admin.' : 'Manage students, Zoom classes and videos.'}</p>
         <form id="authForm">
           <label for="email">Email</label>
           <input type="email" id="email" autocomplete="email" required ${signup ? `value="${esc(ADMIN)}"` : ''}>
@@ -118,6 +141,7 @@ dialog::backdrop{background:rgba(10,8,30,.7)}
           <button class="ghost sm" id="swap">${signup ? 'I already have an account' : 'First time? Create account'}</button>
           ${signup ? '' : '<button class="ghost sm" id="forgot">Forgot password</button>'}
         </div>
+        <p class="hint"><a href="index.html" style="color:inherit">← Student sign in</a></p>
       </div>`;
     $('swap').onclick = () => { mode = signup ? 'signin' : 'signup'; showAuth(); };
     if($('forgot')) $('forgot').onclick = async () => {
@@ -131,13 +155,13 @@ dialog::backdrop{background:rgba(10,8,30,.7)}
       const email = $('email').value.trim(), password = $('pw').value;
       const btn = e.submitter; btn.disabled = true;
       if(signup){
-        if(email.toLowerCase() !== ADMIN){ btn.disabled = false; return showAuth('Only the teacher email can create an account.', true); }
+        if(email.toLowerCase() !== ADMIN){ return showAuth('Only the teacher email can create an account.', true); }
         const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: pageUrl } });
-        if(error){ return showAuth(friendly(error), true); }
+        if(error) return showAuth(friendly(error), true);
         if(!data.session) return showAuth('Account created. Check your inbox to confirm your email, then sign in.');
       }else{
         const { error } = await sb.auth.signInWithPassword({ email, password });
-        if(error){ return showAuth(error.message, true); }
+        if(error) return showAuth(error.message, true);
       }
     };
   }
@@ -160,7 +184,7 @@ dialog::backdrop{background:rgba(10,8,30,.7)}
     if(!session) return showAuth();
     const { data, error } = await sb.from('admins').select('user_id').eq('user_id', session.user.id).maybeSingle();
     if(error || !data){
-      root.innerHTML = `<div class="card auth"><h2>This account isn’t the admin</h2><p class="muted">Only the teacher account can use this page.</p><div class="row"><button id="so">Sign out</button></div></div>`;
+      root.innerHTML = `<div class="card auth"><h2>This account isn’t the teacher</h2><p class="muted">Only the teacher account can use this page.</p><div class="row"><button id="so">Sign out</button><a class="link ghost" href="index.html">Student page</a></div></div>`;
       $('so').onclick = () => sb.auth.signOut();
       return;
     }
@@ -170,12 +194,21 @@ dialog::backdrop{background:rgba(10,8,30,.7)}
 
   /* ---------- data ---------- */
   async function refresh(){
-    const [s, v] = await Promise.all([
+    const [s, v, st, m] = await Promise.all([
       sb.from('site_settings').select('*').eq('id',1).maybeSingle(),
-      sb.from('videos').select('*').order('position').order('created_at')
+      sb.from('videos').select('*').order('position').order('created_at'),
+      sb.from('students').select('*').order('created_at', { ascending: false }),
+      sb.from('meetings').select('*').order('start_time', { ascending: false })
     ]);
-    if(s.error || v.error) toast((s.error || v.error).message, true);
-    settings = s.data || {}; videos = v.data || [];
+    const bad = [s, v, st, m].find(r => r.error);
+    if(bad) toast(bad.error.message, true);
+    settings = s.data || {}; videos = v.data || []; students = st.data || []; meetings = m.data || [];
+  }
+
+  async function saveSettings(patch){
+    const { error } = await sb.from('site_settings').update({ ...patch, updated_at: new Date().toISOString() }).eq('id',1);
+    if(error){ toast(error.message, true); return false; }
+    Object.assign(settings, patch); toast('Saved'); return true;
   }
 
   /* ---------- dashboard ---------- */
@@ -184,46 +217,135 @@ dialog::backdrop{background:rgba(10,8,30,.7)}
       <div class="bar">
         <div><h1>Teacher panel</h1><div class="muted">${esc(email)}</div></div>
         <div class="row" style="margin:0">
-          <a class="link ghost" href="index.html" target="_blank" rel="noopener">View student page</a>
+          <a class="link ghost" href="index.html" target="_blank" rel="noopener">Student view</a>
           <button class="ghost" id="out">Sign out</button>
         </div>
       </div>
       <div class="tabs" role="tablist">
-        <button role="tab" data-tab="live" aria-selected="${tab==='live'}">Live class</button>
-        <button role="tab" data-tab="videos" aria-selected="${tab==='videos'}">Videos</button>
-        <button role="tab" data-tab="notice" aria-selected="${tab==='notice'}">Notice</button>
+        ${[['live','Live class'],['students','Students'],['videos','Videos'],['notice','Notice']].map(([k,l]) =>
+          `<button role="tab" data-tab="${k}" aria-selected="${tab===k}">${l}</button>`).join('')}
       </div>
       <div id="pane"></div>`;
     $('out').onclick = () => sb.auth.signOut();
     root.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; dashboard(email); });
-    ({ live: paneLive, videos: paneVideos, notice: paneNotice })[tab]();
+    ({ live: paneLive, students: paneStudents, videos: paneVideos, notice: paneNotice })[tab]();
   }
 
-  async function saveSettings(patch){
-    const { error } = await sb.from('site_settings').update({ ...patch, updated_at: new Date().toISOString() }).eq('id',1);
-    if(error) return toast(error.message, true);
-    Object.assign(settings, patch); toast('Saved'); return true;
+  /* ===== Live class + Zoom ===== */
+  async function loadZoomState(){
+    try{ zoomState = await Portal.fn(sb, 'zoom', { action: 'status' }); }
+    catch(e){ zoomState = { error: e.message }; }
+    const el = $('zoomBanner'); if(el) el.innerHTML = zoomBannerHtml();
+  }
+  function zoomBannerHtml(){
+    if(!zoomState) return '<div class="msg">Checking Zoom connection…</div>';
+    if(zoomState.error) return `<div class="msg err">Couldn’t reach the Zoom helper: ${esc(zoomState.error)}</div>`;
+    if(!zoomState.api) return '<div class="msg warn"><b>Zoom isn’t connected yet.</b> Add your Zoom keys as Supabase secrets (steps are in the README). Until then you can still paste a Zoom link below.</div>';
+    if(!zoomState.sdk) return '<div class="msg warn"><b>Meetings can be created from here.</b> Students will open the Zoom app. Add the Meeting SDK keys to let students join inside this page.</div>';
+    return '<div class="msg ok"><b>Zoom is connected.</b> Students join inside the page on a computer, and in the Zoom app on phones, under their own name.</div>';
+  }
+
+  function meetingRows(){
+    if(!meetings.length) return '<p class="muted">No meetings yet. Create one above.</p>';
+    return meetings.map(m => {
+      const isLive = settings.live_meeting_id === m.id;
+      const start = Portal.safeUrl(m.start_url);
+      return `<div class="item">
+        <div><b>${esc(m.topic)}${isLive ? '<span class="badge">Live class</span>' : ''}</b>
+          <small>${esc(fmtDate(m.start_time))} · ${m.duration} min · ID ${esc(fmtId(m.zoom_id))}${m.passcode ? ' · Passcode ' + esc(m.passcode) : ''}</small></div>
+        <div class="acts">
+          ${isLive ? '' : `<button class="ghost sm" data-m="use" data-id="${m.id}">Use for live class</button>`}
+          ${start ? `<a class="link ghost sm" href="${esc(start)}" target="_blank" rel="noopener noreferrer">Start as host</a>` : ''}
+          <button class="ghost sm" data-m="copy" data-id="${m.id}">Copy invite</button>
+          <button class="danger sm" data-m="del" data-id="${m.id}">Delete</button>
+        </div></div>`;
+    }).join('');
   }
 
   function paneLive(){
+    const soon = new Date(Math.ceil((Date.now() + 5*60000) / (5*60000)) * 5*60000);
     $('pane').innerHTML = `
+      <div id="zoomBanner">${zoomBannerHtml()}</div>
+      <div class="card">
+        <h2>Create a Zoom meeting</h2>
+        <label for="mt">Title</label><input type="text" id="mt" placeholder="Maths, Week 4">
+        <div class="grid2">
+          <div><label for="ms">Starts</label><input type="datetime-local" id="ms" value="${localInput(soon)}"></div>
+          <div><label for="md">Length</label><select id="md">${[30,45,60,90,120,180].map(n => `<option value="${n}" ${n===60?'selected':''}>${n} minutes</option>`).join('')}</select></div>
+        </div>
+        <p class="hint">The meeting is created in your Zoom account with a passcode. Students never need a Zoom account.</p>
+        <div class="row"><button id="mk">Create meeting</button></div>
+      </div>
+      <div class="card"><h2>Your meetings</h2><div id="mlist">${meetingRows()}</div></div>
       <div class="card">
         <h2>Live class</h2>
         <label for="lt">Class title</label><input type="text" id="lt" value="${esc(settings.live_title || '')}" placeholder="Maths, Week 4">
         <label for="ll">Zoom link</label><input type="url" id="ll" value="${esc(settings.live_link || '')}" placeholder="https://zoom.us/j/123456789">
-        <p class="hint">Paste the full meeting link, including the passcode if it has one.</p>
+        <p class="hint">Filled in automatically when you tap “Use for live class”. You can also paste any Zoom link; students will open it in the Zoom app.</p>
         <label for="ls">Schedule note (optional)</label><input type="text" id="ls" value="${esc(settings.live_schedule || '')}" placeholder="Mondays and Wednesdays, 6:00 PM">
         <label class="check"><input type="checkbox" id="la" ${settings.live_active ? 'checked' : ''}> Class is live (show the Join button to students)</label>
         <div class="row"><button id="saveLive">Save live settings</button></div>
       </div>`;
+    if(!zoomState) loadZoomState();
+
+    $('mk').onclick = async e => {
+      const topic = $('mt').value.trim(), when = new Date($('ms').value);
+      if(!topic) return toast('Give the meeting a title.', true);
+      if(isNaN(when)) return toast('Pick a start date and time.', true);
+      e.target.disabled = true;
+      try{
+        await Portal.fn(sb, 'zoom', { action: 'create', topic, start_time: when.toISOString(), duration: Number($('md').value) });
+        toast('Meeting created'); await refresh(); paneLive();
+      }catch(err){ toast(err.message, true); e.target.disabled = false; }
+    };
     $('saveLive').onclick = async () => {
       const link = $('ll').value.trim();
       if(link && !Portal.safeUrl(link)) return toast('That Zoom link isn’t a valid web address.', true);
-      if($('la').checked && !link) return toast('Add a Zoom link before going live.', true);
-      await saveSettings({ live_title: $('lt').value.trim(), live_link: link, live_schedule: $('ls').value.trim(), live_active: $('la').checked });
+      const patch = { live_title: $('lt').value.trim(), live_link: link, live_schedule: $('ls').value.trim(), live_active: $('la').checked };
+      if(link !== (settings.live_link || '')) patch.live_meeting_id = null;   // a hand-pasted link replaces the chosen meeting
+      if(patch.live_active && !link && !settings.live_meeting_id) return toast('Pick a meeting or paste a Zoom link before going live.', true);
+      if(await saveSettings(patch)) paneLive();
     };
   }
 
+  /* ===== Students ===== */
+  function studentRows(){
+    if(!students.length) return '<p class="muted">No students yet. Add your first one above.</p>';
+    return students.map(s => `<div class="item">
+      <div><b>${esc(s.name)}</b><small>Signs in as “${esc(s.name)}”</small></div>
+      <div class="acts">
+        <button class="ghost sm" data-s="reset" data-id="${s.user_id}">Reset password</button>
+        <button class="danger sm" data-s="remove" data-id="${s.user_id}">Remove</button>
+      </div></div>`).join('');
+  }
+
+  function paneStudents(){
+    $('pane').innerHTML = `
+      <div class="card">
+        <h2>Add a student</h2>
+        <label for="sn">Student name</label><input type="text" id="sn" autocomplete="off" placeholder="Ali Khan">
+        <label for="sp">Password</label>
+        <div class="pwrow"><input type="text" id="sp" autocomplete="off" placeholder="At least 6 characters"><button class="ghost" id="sg" type="button">Generate</button></div>
+        <p class="hint">The student signs in with their name and this password. Their name is used automatically when they join Zoom.</p>
+        <div class="row"><button id="sa">Create student</button></div>
+        <div id="sres"></div>
+      </div>
+      <div class="card"><h2>Students (${students.length})</h2><div id="slist">${studentRows()}</div></div>`;
+    $('sg').onclick = () => { $('sp').value = genPw(); };
+    $('sa').onclick = async e => {
+      const name = $('sn').value.trim(), password = $('sp').value;
+      if(!name) return toast('Enter the student’s name.', true);
+      if(password.length < 6) return toast('Password must be at least 6 characters.', true);
+      e.target.disabled = true;
+      try{
+        await Portal.fn(sb, 'manage-students', { action: 'create', name, password });
+        await refresh(); paneStudents();
+        $('sres').innerHTML = `<div class="msg ok">Created. Tell <b>${esc(name)}</b> to sign in with the name “${esc(name)}” and the password <b>${esc(password)}</b>.</div>`;
+      }catch(err){ toast(err.message, true); e.target.disabled = false; }
+    };
+  }
+
+  /* ===== Notice ===== */
   function paneNotice(){
     $('pane').innerHTML = `
       <div class="card">
@@ -236,6 +358,7 @@ dialog::backdrop{background:rgba(10,8,30,.7)}
     $('clearNote').onclick = async () => { if(await saveSettings({ announcement: '' })) $('an').value = ''; };
   }
 
+  /* ===== Videos ===== */
   function paneVideos(){
     $('pane').innerHTML = `
       <div class="card">
@@ -248,10 +371,7 @@ dialog::backdrop{background:rgba(10,8,30,.7)}
         <div id="prev"></div>
         <div class="row"><button id="addVid">Add video</button><button class="ghost" id="prevBtn">Preview</button></div>
       </div>
-      <div class="card">
-        <h2>Your videos (${videos.length})</h2>
-        <div id="vlist"></div>
-      </div>`;
+      <div class="card"><h2>Your videos (${videos.length})</h2><div id="vlist"></div></div>`;
     $('prevBtn').onclick = () => { $('prev').innerHTML = Portal.playerHtml($('vu').value); };
     $('addVid').onclick = async () => {
       const title = $('vt').value.trim(), url = $('vu').value.trim();
@@ -262,14 +382,10 @@ dialog::backdrop{background:rgba(10,8,30,.7)}
       if(error) return toast(error.message, true);
       toast('Video added'); await refresh(); paneVideos();
     };
-    renderList();
-  }
-
-  function renderList(){
     const el = $('vlist');
     if(!videos.length){ el.innerHTML = '<p class="muted">No videos yet. Add your first one above.</p>'; return; }
     el.innerHTML = videos.map((v,i) => `
-      <div class="vid">
+      <div class="item">
         <div><b>${esc(v.title)}<span class="badge ${v.published ? '' : 'off'}">${v.published ? 'Visible' : 'Hidden'}</span></b><small>${esc(v.url)}</small></div>
         <div class="acts">
           <button class="ghost sm" data-a="up" data-id="${v.id}" ${i===0?'disabled':''} aria-label="Move up">↑</button>
@@ -282,17 +398,46 @@ dialog::backdrop{background:rgba(10,8,30,.7)}
   }
 
   async function swap(i, j){
-    const a = videos[i], b = videos[j]; if(!a || !b) return;
-    // reindex everything so positions are always unique
+    if(!videos[i] || !videos[j]) return;
     const order = videos.map(v => v.id); [order[i], order[j]] = [order[j], order[i]];
     const res = await Promise.all(order.map((id, idx) => sb.from('videos').update({ position: idx }).eq('id', id)));
     const bad = res.find(r => r.error); if(bad) return toast(bad.error.message, true);
     await refresh(); paneVideos();
   }
 
+  /* ---------- one click handler for every list button ---------- */
   root.addEventListener('click', async e => {
-    const b = e.target.closest('[data-a]'); if(!b) return;
-    const id = b.dataset.id, i = videos.findIndex(v => v.id === id), v = videos[i];
+    const b = e.target.closest('[data-a],[data-m],[data-s]'); if(!b) return;
+    const id = b.dataset.id;
+
+    if(b.dataset.m){                                   // meetings
+      const m = meetings.find(x => x.id === id); if(!m) return;
+      if(b.dataset.m === 'use'){
+        if(await saveSettings({ live_meeting_id: m.id, live_link: m.join_url, live_title: m.topic })) paneLive();
+      }else if(b.dataset.m === 'copy'){
+        const text = `${m.topic}\n${fmtDate(m.start_time)}\nJoin: ${m.join_url}\nMeeting ID: ${fmtId(m.zoom_id)}${m.passcode ? '\nPasscode: ' + m.passcode : ''}`;
+        try{ await navigator.clipboard.writeText(text); toast('Invite copied'); }catch{ toast('Could not copy. Select the details manually.', true); }
+      }else if(b.dataset.m === 'del'){
+        if(!confirm('Delete “' + m.topic + '”? It will also be cancelled in Zoom.')) return;
+        try{ await Portal.fn(sb, 'zoom', { action: 'delete', id }); toast('Meeting deleted'); await refresh(); paneLive(); }
+        catch(err){ toast(err.message, true); }
+      }
+      return;
+    }
+
+    if(b.dataset.s){                                   // students
+      const s = students.find(x => x.user_id === id); if(!s) return;
+      if(b.dataset.s === 'reset'){
+        resetId = id; $('pwWho').textContent = s.name; $('pwNew').value = genPw(); $('pwDlg').showModal();
+      }else if(b.dataset.s === 'remove'){
+        if(!confirm('Remove ' + s.name + '? They will no longer be able to sign in.')) return;
+        try{ await Portal.fn(sb, 'manage-students', { action: 'remove', user_id: id }); toast('Student removed'); await refresh(); paneStudents(); }
+        catch(err){ toast(err.message, true); }
+      }
+      return;
+    }
+
+    const i = videos.findIndex(v => v.id === id), v = videos[i];   // videos
     if(b.dataset.a === 'up') return swap(i, i-1);
     if(b.dataset.a === 'down') return swap(i, i+1);
     if(b.dataset.a === 'toggle'){
@@ -321,8 +466,19 @@ dialog::backdrop{background:rgba(10,8,30,.7)}
     $('editDlg').close(); toast('Changes saved'); await refresh(); paneVideos();
   };
 
+  $('pwGen').onclick = () => { $('pwNew').value = genPw(); };
+  $('pwCancel').onclick = () => $('pwDlg').close();
+  $('pwSave').onclick = async () => {
+    const password = $('pwNew').value;
+    if(password.length < 6) return toast('Password must be at least 6 characters.', true);
+    try{
+      await Portal.fn(sb, 'manage-students', { action: 'reset', user_id: resetId, password });
+      $('pwDlg').close(); toast('New password: ' + password);
+    }catch(err){ toast(err.message, true); }
+  };
+
   /* ---------- boot ---------- */
-  sb.auth.onAuthStateChange((ev) => {
+  sb.auth.onAuthStateChange(ev => {
     // defer: calling Supabase inside this callback can deadlock
     setTimeout(() => {
       if(ev === 'PASSWORD_RECOVERY'){ recovering = true; return showRecovery(); }
